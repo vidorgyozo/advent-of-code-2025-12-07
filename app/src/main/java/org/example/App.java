@@ -14,6 +14,41 @@ public class App {
         final InputStream is = App.class.getClassLoader().getResourceAsStream("testinput.txt");
         final BufferedReader br = new BufferedReader(new InputStreamReader(is));
         final String[] lines = br.lines().toArray(String[]::new);
-        System.out.println(Arrays.toString(lines));
+        int height = lines.length;
+        int width = lines[0].length();
+        char[][] characterMatrix = new char[height][width];
+        for (int i = 0; i < height; i++) {
+            characterMatrix[i] = lines[i].toCharArray();
+        }
+        long splits = 0;
+        for(int i = 1; i < height; i++) {
+            for(int j = 0; j < width; j++) {
+                if(characterMatrix[i-1][j] == 'S' ||  characterMatrix[i-1][j] == '|') {
+                    if(characterMatrix[i][j] == '.'){
+                        characterMatrix[i][j] = '|';
+                    } else if(characterMatrix[i][j] == '^'){
+                        if(j < width - 1){
+                            characterMatrix[i][j+1] = '|';
+                        }
+                        if (j > 0){
+                            characterMatrix[i][j-1] = '|';
+                        }
+                        splits++;
+                    }
+                }
+            }
+            System.out.println(characterMatrix[i]);
+        }
+        long[][] timelineSplit = new long[height/2][width];
+        for(int j = 0; j < width; j++) {
+            if(characterMatrix[0][j] == 'S'){
+                timelineSplit[0][j] = 1;
+            }
+        }
+        for(int i = 1; i < height/2; i++) {
+            for(int j = 0; j < width; j++) {
+
+            }
+        }
     }
 }
