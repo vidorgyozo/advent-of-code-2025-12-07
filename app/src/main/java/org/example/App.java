@@ -11,7 +11,7 @@ import java.util.Arrays;
 public class App {
 
     public static void main(String[] args) {
-        final InputStream is = App.class.getClassLoader().getResourceAsStream("testinput.txt");
+        final InputStream is = App.class.getClassLoader().getResourceAsStream("input.txt");
         final BufferedReader br = new BufferedReader(new InputStreamReader(is));
         final String[] lines = br.lines().toArray(String[]::new);
         int height = lines.length;
@@ -21,9 +21,10 @@ public class App {
             characterMatrix[i] = lines[i].toCharArray();
         }
         long splits = 0;
+        System.out.println(characterMatrix[0]);
         for(int i = 1; i < height; i++) {
             for(int j = 0; j < width; j++) {
-                if(characterMatrix[i-1][j] == 'S' ||  characterMatrix[i-1][j] == '|') {
+                if(characterMatrix[i-1][j] == 'S' || characterMatrix[i-1][j] == '|') {
                     if(characterMatrix[i][j] == '.'){
                         characterMatrix[i][j] = '|';
                     } else if(characterMatrix[i][j] == '^'){
@@ -39,16 +40,34 @@ public class App {
             }
             System.out.println(characterMatrix[i]);
         }
-        long[][] timelineSplit = new long[height/2][width];
+        long[][] timelineSplit = new long[height][width];
         for(int j = 0; j < width; j++) {
             if(characterMatrix[0][j] == 'S'){
                 timelineSplit[0][j] = 1;
             }
         }
-        for(int i = 1; i < height/2; i++) {
+        System.out.println(Arrays.toString(timelineSplit[0]));
+        for(int i = 1; i < height; i++) {
             for(int j = 0; j < width; j++) {
-
+                if(characterMatrix[i-1][j] == 'S' || characterMatrix[i-1][j] == '|') {
+                    if(characterMatrix[i][j] == '|'){
+                        timelineSplit[i][j] += timelineSplit[i-1][j];
+                    } else if(characterMatrix[i][j] == '^'){
+                        if(j < width - 1){
+                            timelineSplit[i][j+1] += timelineSplit[i-1][j];
+                        }
+                        if (j > 0){
+                            timelineSplit[i][j-1] += timelineSplit[i-1][j];
+                        }
+                    }
+                }
             }
+            System.out.println(Arrays.toString(timelineSplit[i]));
         }
+        long allTimeSplits = 0;
+        for(int j = 0; j < width; j++) {
+            allTimeSplits += timelineSplit[height - 1][j];
+        }
+        System.out.println(allTimeSplits);
     }
 }
